@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat or dog? | PetCheck</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; background:#fff9ef; color:#20243b; font:16px/1.5 "Segoe UI",sans-serif}
+    header, main {width:min(92%,960px); margin:auto}
+    header, .brand, a {display:flex; align-items:center; gap:9px}
+    header {justify-content:space-between; padding:24px 0}
+    .brand {font-size:24px; font-weight:800; letter-spacing:-1px}
+    a {color:#334bcc; font-weight:650; text-decoration:none; width:fit-content}
+    a:hover {text-decoration:underline}
+    h1,h2,p {margin:0}
+    h1 {font-size:clamp(40px,7vw,68px); line-height:1.1; letter-spacing:-.06em}
+    .card {background:white; border:2px solid; border-radius:24px; padding:clamp(16px,4vw,32px); box-shadow:0 5px #20243b}
+    .action {background:#394ee0; color:white; padding:14px 22px; font:bold 17px "Segoe UI",sans-serif; border:0; border-radius:13px; cursor:pointer}
+    .action:hover {background:#293abc; text-decoration:none}
+    main {width:min(92%,520px); text-align:center; margin:clamp(12px,6vh,72px) auto 50px}
+    h1 span {color:#394ee0}
+    p {color:#565975; font-size:18px; margin:14px 0 28px}
+    .pets {display:block; width:min(84%,400px); margin:0 auto -2px; transform:translateY(15%); position:relative; pointer-events:none}
+    form {display:grid; grid-template-columns:minmax(0,1fr); gap:18px; text-align:left}
+    label {font-weight:700}
+    input {margin-top:8px; width:100%; font:normal 15px "Segoe UI",sans-serif; padding:18px 12px; background:#f6f7ff; border:2px dashed #adb7ed; border-radius:14px}
+    input::file-selector-button {background:#e0e6ff; border:none; border-radius:8px; padding:11px; margin-right:10px; font-weight:bold; color:#22369f; cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#ffb464"/>
+        <g fill="#20243b" transform="rotate(-14 20 20)">
+          <ellipse cx="9" cy="17" rx="3" ry="4"/><ellipse cx="31" cy="17" rx="3" ry="4"/>
+          <ellipse cx="16" cy="11" rx="3" ry="4"/><ellipse cx="24" cy="11" rx="3" ry="4"/>
+          <path d="M11 25Q20 9 29 25Q33 34 21 30Q7 34 11 25"/>
+        </g>
+      </svg>
+      PetCheck
+    </span>
+    {# Open all previous predictions. #}
+    <a href="{% url 'history' %}">History ↗</a>
+  </header>
+  <main>
+    <h1>Cat or <span>dog?</span></h1>
+    <p>Upload a pet photo to see what the model predicts.</p>
+    <svg class="pets" viewBox="0 0 400 154" aria-hidden="true">
+      <path fill="#526ae8" d="M31 62q2 16 15 17Q33 81 31 96q-2-14-15-17 13-2 15-17M187 5q1 11 11 13-10 2-11 13-2-11-12-13 10-2 12-13M373 37q2 16 15 17-13 2-15 17-2-15-15-17 13-1 15-17"/>
+      <g stroke="#20243b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#ffb464" d="M70 128Q46 102 58 69L59 19Q60 7 71 13L111 39Q128 36 141 40L177 14Q188 7 189 20L191 77Q201 109 177 128Z"/>
+        <path fill="#f58879" stroke="none" d="M71 55V28L93 44ZM157 46 178 28 179 58Z"/>
+        <path fill="#e8843a" stroke="none" d="M105 42q8 34 13-2l10-1q8 45 13 3Z"/>
+        <path fill="#fff3dd" stroke="none" d="M78 127Q81 90 125 88Q168 90 169 127Z"/>
+        <path fill="#fffaf0" d="M222 128Q199 95 219 52Q232 15 279 17Q326 14 342 63Q353 97 332 128Z"/>
+        <path fill="#bd754f" d="M239 26Q216 13 194 68Q186 87 205 92Q217 96 222 81ZM308 25Q336 14 358 68Q365 87 346 92Q336 95 331 81Z"/>
+        <ellipse fill="#d99060" stroke="none" cx="248" cy="69" rx="23" ry="27"/>
+        <path fill="#f48780" d="M267 99V111C268 128 288 126 288 111V99Z"/>
+        <path fill="#fffaf0" d="M278 91Q265 115 253 97M278 91Q289 115 302 97"/>
+        <g fill="#20243b" stroke="none">
+          <ellipse cx="94" cy="78" rx="6" ry="8"/><ellipse cx="156" cy="78" rx="6" ry="8"/>
+          <ellipse cx="248" cy="69" rx="6" ry="8"/><ellipse cx="307" cy="69" rx="6" ry="8"/>
+          <path d="M118 91Q125 87 132 91Q125 105 118 91M266 83Q278 77 290 83Q279 104 266 83"/>
+        </g>
+        <path fill="none" d="M125 96q-5 12-14 4M125 96q6 12 14 4M77 94l-27-4M77 103l-25 6M172 94l26-4M172 103l24 6"/>
+        <path d="M1 129H399" stroke-width="2"/>
+        <path fill="#fffaf0" d="M79 134a17 15 0 1 1 34 0q0 12-17 12t-17-12M137 134a17 15 0 1 1 34 0q0 12-17 12t-17-12M231 134a17 15 0 1 1 34 0q0 12-17 12t-17-12M289 134a17 15 0 1 1 34 0q0 12-17 12t-17-12"/>
+        <path d="M91 144v-5m10 5v-5m48 5v-5m10 5v-5m84 5v-5m10 5v-5m48 5v-5m10 5v-5" stroke-width="2"/>
+      </g>
+    </svg>
+    <form class="card" method="post" enctype="multipart/form-data">
+      {# Protect this upload against forged requests. #}
+      {% csrf_token %}
+      <label for="image">Pet photo
+        <input type="file" id="image" name="image" accept="image/*" required>
+      </label>
+      <button class="action" type="submit">Classify photo &nbsp; →</button>
+    </form>
+  </main>
+</body>
+</html>

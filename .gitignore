@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.django-secret-key
+*.sqlite3
+*.sqlite3-*
+dataset/
+media/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
